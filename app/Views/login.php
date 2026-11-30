@@ -29,6 +29,10 @@
         </div>
         <h2>Welcome back.</h2>
         <p class="muted">Sign in to continue your college journey.</p>
+        <aside class="demo-disclosure" role="note" aria-label="Academic demonstration notice">
+            <strong>Student project demonstration — fictional college</strong>
+            <p>BAR College is a classroom prototype developed by WinBAR, not an official school enrollment service. Use only assigned demo accounts. Do not enter your real school password or personal information.</p>
+        </aside>
         <form method="post" action="<?= e(url("login")) ?>" class="stack-form">
             <?= csrf() ?>
             <div class="field">
