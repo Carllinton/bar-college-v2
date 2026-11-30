@@ -2507,3 +2507,20 @@ input[type="checkbox"] {
 @media (max-width: 800px) {
     .demo-footer-label { flex-basis: 100%; }
 }
+
+
+/* Clearly identify BAR College as a classroom demonstration on every public page. */
+.institution-strip strong { font-weight: 800; letter-spacing: 0.035em; }
+.demo-disclosure {
+    border-left-color: var(--plum);
+    background: #f5f4fa;
+    padding: 16px 18px;
+}
+.demo-disclosure strong {
+    font-size: 12px;
+    letter-spacing: 0.025em;
+}
+.demo-disclosure p {
+    font-size: 12px;
+    line-height: 1.7;
+}
