@@ -102,3 +102,51 @@ Describe the behavior, check that the existing schema supports it, add a purpose
 If you adopt a PHP formatter, explicitly target PHP 8.2 (the minimum supported syntax) and inspect mixed PHP/HTML templates after formatting. A tool's default target can be newer than the PHP version installed in XAMPP.
 
 Future semester history, normalized enrollment details, modern in-database password hashes, longer emails, full Unicode, foreign keys, persistent audit history, and transactional multi-table writes require schema changes. No migration script for those changes is included.
+
+
+## WinBAR academic interface — December 2026
+
+The redesign changes existing files in place. No directories or filenames were added, removed,
+or moved. The school reference informs the serif typography, campus imagery, compact feature
+panels and institutional header. WinRAR's stacked books inform the plum, blue and green accents,
+with warm gold used for emphasis. BAR College uses its own crest and wording.
+
+| Design token | Value | Role |
+| --- | --- | --- |
+| Forest green | `#194638` | Primary buttons, active navigation, academic headings |
+| Plum | `#74466b` | Account and student accents |
+| Blue | `#355e89` | Links, focus outlines and subject accents |
+| Gold | `#C8A45C` | Crest, borders and institutional accents |
+| Paper | `#F6F5F0` | Page background |
+| Serif font | Georgia / Times New Roman | Page and section headings |
+| Interface font | Segoe UI / system sans serif | Controls, labels, tables and body text |
+
+- `main.css` owns all appearance, responsive behavior, and print styling. The decorative campus
+  image is embedded as a WebP data URI at the end of this existing file to preserve the inventory.
+- `assets/favicon.svg` supplies both the favicon and the original BAR College book crest.
+- `app/Views/layout.php` supplies grouped role-specific navigation, breadcrumbs, a responsive
+  menu, shared feedback, and a keyboard-accessible confirmation dialog.
+- Existing view files apply the shared components to dashboards, directories, all forms,
+  student profiles, account settings, subject selection and printable enrollment records.
+- `icon()` and `form_sections()` in `app/helpers.php` are presentation helpers. They do not query
+  the database or change the original Catalog field names and validation rules.
+- `assets/app.js` enhances confirmation dialogs, password visibility, mobile focus management,
+  subject-unit previews and filtering of the already displayed enrollment requests.
+- Server-side authorization, CSRF validation, prepared queries, saved data, and enrollment rules
+  remain authoritative. Request filtering is local to the existing list (up to 250 registrar
+  records), not a search of older undisplayed records.
+
+The layout remains usable without JavaScript; server forms validate requests independently.
+The mobile navigation stays visible in that case. Enhanced navigation supports Escape, focus
+containment, and focus restoration. Reduced-motion preferences are respected. Enrollment print
+styles hide portal navigation and action controls.
+
+### Campus illustration
+
+Generated with the built-in image generator for this fictional classroom project. Prompt:
+“Wide editorial photograph of a fictional contemporary Philippine college courtyard in warm
+late-afternoon light, cream stone academic buildings, shaded walkways and tropical foliage;
+architecture on the right, darker leafy space on the left for a headline; subtle plum, blue and
+forest-green details; natural materials; no text, logos, watermark or identifiable real campus.”
+The result was encoded as WebP for the CSS background. It is illustrative, not a claim about a
+real BAR College building. The palette is an adaptation, not an official WinRAR brand specification.

@@ -1,45 +1,37 @@
-<div class="login-shell">
-    <section class="login-story">
-        <a class="brand" href="<?= e(url('login')) ?>">
-            <span class="brand-icon">
-                B
-                <span>↗</span>
+<section class="login-hero" aria-labelledby="welcome-title">
+    <div class="login-introduction">
+        <span class="eyebrow light">WELCOME TO BAR COLLEGE</span>
+        <h1 id="welcome-title">
+            A place to learn.
+            <br />
+            A future to
+            <em>build.</em>
+        </h1>
+        <p>
+            Every great journey starts with a single step.
+            <br />
+            Take yours at Binary Application Research College.
+        </p>
+        <a class="hero-link" href="#how-it-works">Discover your campus portal <?= icon("arrow") ?></a>
+        <div class="hero-signature">
+            <span class="book-bars" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
             </span>
-            <span>
-                BAR College
-                <small>BINARY APPLICATION RESEARCH</small>
-            </span>
-        </a>
-        <div class="story-body">
-            <span class="eyebrow light">YOUR NEXT CHAPTER STARTS HERE</span>
-            <h1>
-                Big ideas.
-                <br />
-                Brighter
-                <br />
-                <em>beginnings.</em>
-            </h1>
-            <p>Your campus, connected. A simpler space to manage your academic journey.</p>
-            <div class="orbit-art" aria-hidden="true">
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="orbit-core">B↗</div>
-                <span class="orbit-star">✳</span>
-                <span class="orbit-tag">LEARN. BUILD. BECOME.</span>
-            </div>
+            <span>Knowledge. Opportunity. Community.</span>
         </div>
-        <div class="story-footer">
-            <span>A WinBAR project</span>
-            <span>Built for what comes next ↗</span>
+    </div>
+    <div class="login-panel" id="sign-in">
+        <div class="login-panel-heading">
+            <span class="eyebrow">YOUR CAMPUS, CONNECTED</span>
+            <span class="login-lock"><?= icon("lock") ?></span>
         </div>
-    </section>
-    <section class="login-form-section">
-        <div class="login-form-wrap">
-            <span class="eyebrow">THE CAMPUS PORTAL</span>
-            <h2>Welcome back.</h2>
-            <p class="muted">A good day to move forward. Sign in to continue.</p>
-            <form method="post" action="<?= e(url('login')) ?>" class="stack-form">
-                <?= csrf() ?>
+        <h2>Welcome back.</h2>
+        <p class="muted">Sign in to continue your college journey.</p>
+        <form method="post" action="<?= e(url("login")) ?>" class="stack-form">
+            <?= csrf() ?>
+            <div class="field">
                 <label for="username">Username</label>
                 <input
                     id="username"
@@ -49,6 +41,8 @@
                     required
                     placeholder="Enter your username"
                 />
+            </div>
+            <div class="field">
                 <label for="password">Password</label>
                 <div class="password-wrap">
                     <input
@@ -65,24 +59,58 @@
                         class="show-password"
                         aria-controls="password"
                         aria-pressed="false"
+                        aria-label="Show password"
                     >
                         Show
                     </button>
                 </div>
-                <button class="button wide" type="submit">
-                    Sign in to your campus
-                    <span aria-hidden="true">↗</span>
-                </button>
-            </form>
-            <p class="login-help">
-                Need an account or help signing in?
-                <br />
-                <strong>Contact your college registrar.</strong>
-            </p>
-            <div class="login-footnote">
-                <span class="live-dot"></span>
-                One campus. Connected possibilities.
             </div>
+            <button class="button wide" type="submit">Sign in to your portal <?= icon("arrow") ?></button>
+        </form>
+        <p class="login-help">
+            Need an account or help signing in?
+            <br />
+            <a href="#support">Contact your college registrar</a>
+        </p>
+        <div class="login-footnote">
+            <?= icon("programs") ?> For BAR College students &amp; administrators
         </div>
-    </section>
-</div>
+    </div>
+</section>
+<section class="portal-benefits" id="how-it-works" aria-label="Your campus portal">
+    <article>
+        <span class="feature-icon tone-plum"><?= icon("account") ?></span>
+        <div>
+            <h2>Your student profile</h2>
+            <p>Your college details, all in one place.</p>
+        </div>
+        <span class="step-number" aria-hidden="true">01</span>
+    </article>
+    <article>
+        <span class="feature-icon tone-blue"><?= icon("book") ?></span>
+        <div>
+            <h2>A clearer path to enrollment</h2>
+            <p>Explore subjects and submit your selection.</p>
+        </div>
+        <span class="step-number" aria-hidden="true">02</span>
+    </article>
+    <article>
+        <span class="feature-icon tone-green"><?= icon("requests") ?></span>
+        <div>
+            <h2>Stay informed</h2>
+            <p>Follow your request through registrar review.</p>
+        </div>
+        <span class="step-number" aria-hidden="true">03</span>
+    </article>
+</section>
+<section class="portal-support" id="support">
+    <div>
+        <span class="eyebrow">HERE TO HELP YOU MOVE FORWARD</span>
+        <h2>Your next chapter starts here.</h2>
+        <p>
+            For a new account, password assistance, or a correction to your student record, visit
+            your college registrar.
+        </p>
+    </div>
+    <a class="button secondary" href="#sign-in">Back to sign in <?= icon("arrow") ?></a>
+</section>

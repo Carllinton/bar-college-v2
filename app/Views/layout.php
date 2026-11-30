@@ -1,124 +1,240 @@
+<?php
+    $isGuest = empty($user);
+    $isAdmin = !$isGuest && $user["user_type"] === "admin";
+    $flash = $_SESSION["flash"] ?? null;
+    unset($_SESSION["flash"]);
+    $isLogin = $isGuest && $title === "Sign in";
+?>
 <!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
+        <meta name="theme-color" content="#194638" />
         <title><?= e($title) ?> · BAR College</title>
-        <link rel="icon" href="<?= e(app_url('assets/favicon.svg')) ?>" type="image/svg+xml" />
-        <link rel="stylesheet" href="<?= e(app_url('main.css')) ?>" />
-        <script src="<?= e(app_url('assets/app.js')) ?>" defer></script>
+        <link rel="icon" href="<?= e(app_url("assets/favicon.svg")) ?>" type="image/svg+xml" />
+        <link rel="stylesheet" href="<?= e(app_url("main.css", ["v" => "winbar-1"])) ?>" />
+        <script src="<?= e(app_url("assets/app.js", ["v" => "winbar-1"])) ?>" defer></script>
     </head>
-    <body class="<?= empty($user) ? 'guest' : 'portal' ?>">
+    <body class="<?= $isGuest ? "guest" : "portal" ?>">
         <a class="skip" href="#main">Skip to content</a>
-        <?php if (!empty($user)): ?>
-        <aside class="sidebar" id="navigation">
-            <a class="brand" href="<?= e(url('dashboard')) ?>">
-                <span class="brand-icon">
-                    B
-                    <span>↗</span>
-                </span>
+        <?php if ($isGuest): ?>
+        <div class="institution-strip" role="region" aria-label="College information">
+            <span>Binary Application Research</span>
+            <span>A WinBAR college experience</span>
+        </div>
+        <header class="site-header">
+            <a class="brand" href="<?= e(url("login")) ?>">
+                <img class="brand-crest" src="<?= e(app_url("assets/favicon.svg")) ?>" width="48" height="56" alt="" />
                 <span>
-                    BAR College
-                    <small>WINBAR CAMPUS PORTAL</small>
+                    BAR
+                    <b>College</b>
+                    <small>LEARN. BUILD. BECOME.</small>
                 </span>
             </a>
-            <div class="nav-label">YOUR WORKSPACE</div>
+            <nav aria-label="Portal information">
+                <?php if ( $isLogin ): ?>
+                <a href="#how-it-works">Your campus portal</a>
+                <a href="#support">Need help?</a>
+                <?php endif; ?>
+                <a class="button secondary" href="<?= $isLogin ? "#sign-in" : e(url("login")) ?>"><?= icon("account") ?> Sign in</a>
+            </nav>
+        </header>
+        <?php else: ?>
+        <button
+            class="nav-backdrop"
+            type="button"
+            aria-label="Close navigation"
+            tabindex="-1"
+            hidden
+        ></button>
+        <aside class="sidebar" id="navigation" aria-label="Campus navigation">
+            <div class="sidebar-brand-row">
+                <a class="brand" href="<?= e(url("dashboard")) ?>">
+                    <img class="brand-crest" src="<?= e(app_url("assets/favicon.svg")) ?>" width="44" height="51" alt="" />
+                    <span>
+                        BAR
+                        <b>College</b>
+                        <small>BINARY APPLICATION RESEARCH</small>
+                    </span>
+                </a>
+                <button class="nav-close icon-button" type="button" aria-label="Close navigation">
+                    <?= icon("close") ?>
+                </button>
+            </div>
+            <div class="portal-label"><?= $isAdmin ? "Registrar" : "Student" ?> portal</div>
             <nav aria-label="Main navigation">
                 <?php
-                $nav = ['dashboard' => ['Overview', '◫']];
-                if ($user['user_type'] === 'admin') {
-                    foreach (BarCollege\Repositories\Catalog::resources() as $key => $item) {
-                        $nav['records:' . $key] = [$item['title'], '◇'];
+                    $groups = ["Campus" => ["dashboard" => ["Overview", "overview"]]];
+                    if ($isAdmin) {
+                        $groups["Academic records"] = [
+                            "records:students" => ["Students", "students"],
+                            "enrollments" => ["Enrollment requests", "requests"],
+                            "records:subjects" => ["Subjects", "book"],
+                            "records:courses" => ["Programs", "programs"],
+                            "records:sections" => ["Sections", "sections"],
+                            "records:schedules" => ["Schedules", "calendar"],
+                        ];
+                        $groups["Administration"] = ["records:accounts" => ["Accounts", "account"]];
+                    } else {
+                        $groups["My academics"] = [
+                            "profile" => ["My profile", "account"],
+                            "enroll" => ["Choose subjects", "book"],
+                            "enrollments" => ["My enrollment", "requests"],
+                        ];
                     }
-                } else {
-                    $nav['profile'] = ['My profile', '◉'];
-                    $nav['enroll'] = ['Choose subjects', '▤'];
-                }
-                $nav['enrollments'] = [$user['user_type'] === 'admin' ? 'Enrollment requests' : 'My enrollment', '↗'];
-                $nav['settings'] = ['Account settings', '⚙'];
-                $currentFile = basename($_SERVER['SCRIPT_NAME']);
-                foreach ($nav as $key => [$label, $icon]):
-                    $bits = explode(':', $key);
-                    $target = url($bits[0], isset($bits[1]) ? ['resource' => $bits[1]] : []);
-                    $active = $currentFile === basename(parse_url($target, PHP_URL_PATH));
-                    if (isset($bits[1])) {
-                        $prefix = resource_file($bits[1]);
-                        $active = $active || in_array($currentFile, [$prefix . '-create.php', $prefix . '-edit.php'], true);
-                    }
-                    if ($key === 'enrollments' && in_array($currentFile, ['enrollment-review.php', 'enrollment-correct.php', 'enrollment-record.php'], true)) {
-                        $active = true;
-                    }
+                    $groups["Account"]["settings"] = ["Account settings", "settings"];
+                    $currentFile = basename($_SERVER["SCRIPT_NAME"]);
+                    foreach ($groups as $group => $links):
                 ?>
-                <a
-                    class="nav-link <?= $active ? 'active' : '' ?>"
-                    <?= $active ? 'aria-current="page"' : '' ?>
-                    href="<?= e($target) ?>"
-                >
-                    <span aria-hidden="true"><?= e($icon) ?></span>
-                    <?= e($label) ?>
-                </a>
+                <div class="nav-group">
+                    <p class="nav-label"><?= e($group) ?></p>
+                    <?php
+                        foreach ($links as $key => [$label, $iconName]):
+
+                        $bits = explode(":", $key);
+                        $target = url($bits[0], isset($bits[1]) ? ["resource" => $bits[1]] : []);
+                        $active = $currentFile === basename(parse_url($target, PHP_URL_PATH));
+                        if (isset($bits[1])) {
+                            $prefix = resource_file($bits[1]);
+                            $active =
+                                $active ||
+                                in_array(
+                                    $currentFile,
+                                    [$prefix . "-create.php", $prefix . "-edit.php"],
+                                    true,
+                                );
+                        }
+                        if (
+                            $key === "enrollments" &&
+                            in_array(
+                                $currentFile,
+                                [
+                                    "enrollment-review.php",
+                                    "enrollment-correct.php",
+                                    "enrollment-record.php",
+                                ],
+                                true,
+                            )
+                        ) {
+                            $active = true;
+                        }
+                    ?>
+                    <a class="nav-link <?= $active ? "active" : "" ?>" <?= $active ? 'aria-current="page"' : "" ?> href="<?= e($target) ?>">
+                        <?= icon($iconName) ?>
+                        <span><?= e($label) ?></span>
+                    </a>
+                    <?php endforeach; ?>
+                </div>
                 <?php endforeach; ?>
             </nav>
             <div class="sidebar-note">
-                <span class="tiny-label">BINARY APPLICATION RESEARCH</span>
+                <span class="book-bars" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </span>
                 <p>
-                    Small steps.
+                    Learn with purpose.
                     <br />
-                    Brighter futures.
+                    <em>Build your tomorrow.</em>
                 </p>
-                <span class="note-mark" aria-hidden="true">✳</span>
+                <small>THE WINBAR COMMUNITY</small>
             </div>
-            <div class="sidebar-user">
-                <span class="avatar"><?= e(mb_substr($user['fullname'], 0, 1)) ?></span>
-                <div>
-                    <strong><?= e($user['fullname']) ?></strong>
-                    <small><?= e(ucfirst($user['user_type'])) ?></small>
-                </div>
+            <div class="sidebar-account">
+                <a class="sidebar-user" href="<?= e(url($isAdmin ? "settings" : "profile")) ?>">
+                    <span class="avatar"><?= e(mb_substr($user["fullname"], 0, 1)) ?></span>
+                    <span>
+                        <strong><?= e($user["fullname"]) ?></strong>
+                        <small><?= $isAdmin ? "Administrator" : "Student" ?></small>
+                    </span>
+                </a>
+                <form method="post" action="<?= e(url("logout")) ?>" class="logout">
+                    <?= csrf() ?>
+                    <button
+                        class="icon-button"
+                        type="submit"
+                        aria-label="Sign out"
+                        title="Sign out"
+                    >
+                        <?= icon("logout") ?>
+                    </button>
+                </form>
             </div>
-            <form method="post" action="<?= e(url('logout')) ?>" class="logout">
-                <?= csrf() ?>
-                <button class="text-button" type="submit">
-                    Sign out
-                    <span aria-hidden="true">↗</span>
-                </button>
-            </form>
         </aside>
         <div class="workspace">
             <header class="topbar">
-                <button
-                    class="mobile-toggle"
-                    aria-controls="navigation"
-                    aria-expanded="false"
-                    type="button"
-                >
-                    Menu
-                </button>
-                <span>
-                    Campus /
-                    <strong><?= e($title) ?></strong>
-                </span>
-                <span class="topbar-right">
-                    <span class="live-dot"></span>
-                    BAR College
-                    <span class="role-label"><?= e(ucfirst($user['user_type'])) ?> portal</span>
-                </span>
+                <div class="topbar-left">
+                    <button
+                        class="mobile-toggle icon-button"
+                        aria-controls="navigation"
+                        aria-expanded="false"
+                        type="button"
+                        aria-label="Open navigation"
+                    >
+                        <?= icon("menu") ?>
+                    </button>
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="<?= e(url("dashboard")) ?>">Campus</a>
+                        <span aria-hidden="true">/</span>
+                        <span aria-current="page"><?= e($title) ?></span>
+                    </nav>
+                </div>
+                <div class="topbar-right">
+                    <time datetime="<?= e(date("Y-m-d")) ?>"><?= icon("calendar") . e(date("d M Y")) ?></time>
+                    <a
+                        class="topbar-account"
+                        href="<?= e(url("settings")) ?>"
+                        aria-label="Account settings for <?= e($user["fullname"]) ?>"
+                    >
+                        <span class="avatar"><?= e(mb_substr($user["fullname"], 0, 1)) ?></span>
+                    </a>
+                </div>
             </header>
             <?php endif; ?>
-            <main id="main" class="<?= !empty($user) ? 'main-content' : 'guest-content' ?>">
-                <?php if (isset($_SESSION['flash'])): [$message, $type] = $_SESSION['flash']; unset($_SESSION['flash']); ?>
-                <div class="flash <?= e($type) ?>" role="alert"><?= e($message) ?></div>
-                <?php endif; ?> <?= $content ?>
+            <main id="main" tabindex="-1" class="<?= $isGuest ? "guest-content" : "main-content" ?>">
+                <?php if ($flash): ?>
+                <div class="flash <?= e($flash[1]) ?>" role="alert">
+                    <?= icon($flash[1] === "error" ? "info" : "check") ?>
+                    <span><?= e($flash[0]) ?></span>
+                </div>
+                <?php endif; ?>
+                <?= $content ?>
             </main>
-            <?php if (!empty($user)): ?>
-            <footer class="footer">
-                <span>© <?= e(date('Y')) ?> BAR College</span>
+            <footer class="<?= $isGuest ? "site-footer" : "footer" ?>">
                 <span>
-                    Crafted by WinBAR
-                    <span aria-hidden="true">↗</span>
+                    © <?= e(date("Y")) ?> BAR College
+                    <span class="footer-expanded">· Binary Application Research</span>
+                </span>
+                <span class="footer-signature">
+                    <span class="book-dots" aria-hidden="true">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </span>
+                    Made by WinBAR
                 </span>
             </footer>
+            <?php if (!$isGuest): ?>
         </div>
         <?php endif; ?>
+        <dialog
+            class="confirm-dialog"
+            id="confirm-dialog"
+            aria-labelledby="confirm-title"
+            aria-describedby="confirm-message"
+        >
+            <form method="dialog">
+                <span class="dialog-symbol"><?= icon("info") ?></span>
+                <span class="eyebrow">BEFORE YOU CONTINUE</span>
+                <h2 id="confirm-title">Confirm your action</h2>
+                <p id="confirm-message"></p>
+                <div class="dialog-actions">
+                    <button class="button secondary" value="cancel" autofocus>Cancel</button>
+                    <button class="button" id="confirm-accept" value="confirm">Confirm</button>
+                </div>
+            </form>
+        </dialog>
     </body>
 </html>

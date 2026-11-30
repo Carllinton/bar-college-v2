@@ -32,7 +32,8 @@ set_exception_handler(static function (Throwable $error): void {
         "user" => null,
         "title" => "We could not load the portal",
         "message" =>
-            "Try again or check the setup instructions in docs/README.md. Reference: " . $reference,
+            "Please try again. If the problem continues, contact your college registrar with this reference: " .
+            $reference,
     ]);
 });
 return new BarCollege\Core\Application($config);

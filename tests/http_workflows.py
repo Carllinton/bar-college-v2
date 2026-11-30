@@ -162,8 +162,8 @@ _, text = student.post('password', dict(current_password='Testbar123', password=
 check('Password updated' in text, 'student changes own password')
 student.post('logout', {})
 check('Hello,' in student.login('wbtest1','Newbar123')[1], 'updated credential works')
-check('Sign in to your campus' in student.post('logout', {})[1], 'logout returns to sign-in')
-check(student.request('profile')[1].find('Sign in to your campus') >= 0, 'logout removes access')
+check('Sign in to your portal' in student.post('logout', {})[1], 'logout returns to sign-in')
+check(student.request('profile')[1].find('Sign in to your portal') >= 0, 'logout removes access')
 for resource,id in [('schedules',schedule),('sections',section)]:
     check('Record deleted.' in admin.post('delete', dict(resource=resource,id=id))[1], resource + ' delete')
 # Complete CRUD for unreferenced records, plus guards on referenced rows.
@@ -185,7 +185,7 @@ for resource,id in [('students',profile2),('accounts',account2),('subjects',subj
     check('Record deleted.' in admin.post('delete', dict(resource=resource,id=id))[1], resource + ' unreferenced delete')
 check('own account' in admin.post('delete', dict(resource='accounts', id=2))[1], 'admin self-delete blocked')
 # Legacy cleanup is explicit, through registrar forms, never an automatic migration.
-check(student.request('edit-enrollment', id=2)[1].find('Sign in to your campus') >= 0, 'signed-out correction page denied')
+check(student.request('edit-enrollment', id=2)[1].find('Sign in to your portal') >= 0, 'signed-out correction page denied')
 check(legacy.login('dennis','123456')[0] == 200, 'legacy student account remains usable')
 check(legacy.request('edit-enrollment', id=2)[0] == 403, 'student correction page denied')
 for legacy_id in [3,4,5,6,7,8]:
