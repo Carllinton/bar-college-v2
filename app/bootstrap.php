@@ -23,15 +23,14 @@ ini_set("display_errors", "0");
 ini_set("log_errors", "1");
 ini_set("session.use_strict_mode", "1");
 ini_set("session.use_only_cookies", "1");
-session_name("bar_college_v2");
+session_name($isProduction ? "__Host-bar_college_v2" : "bar_college_v2");
 if ($isProduction) {
-    session_set_save_handler(
-        new BarCollege\Session\RedisSessionHandler(
-            getenv("SESSION_REDIS_URL"),
-            (int) $config["session_timeout"],
-        ),
-        true,
+    $sessionHandler = new BarCollege\Session\RedisSessionHandler(
+        getenv("SESSION_REDIS_URL"),
+        (int) $config["session_timeout"],
     );
+    session_set_save_handler($sessionHandler, true);
+    $GLOBALS["bar_college_session_handler"] = $sessionHandler;
 }
 session_set_cookie_params([
     "httponly" => true,
