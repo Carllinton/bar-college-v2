@@ -59,14 +59,14 @@
                     <span>
                         BAR
                         <b>College</b>
-                        <small>BINARY APPLICATION RESEARCH</small>
+                        <small>FICTIONAL CAMPUS · WINBAR PROJECT</small>
                     </span>
                 </a>
                 <button class="nav-close icon-button" type="button" aria-label="Close navigation">
                     <?= icon("close") ?>
                 </button>
             </div>
-            <div class="portal-label"><?= $isAdmin ? "Registrar" : "Student" ?> portal</div>
+            <div class="portal-label"><?= $isAdmin ? "Demo registrar" : "Demo student" ?> portal · academic prototype</div>
             <nav aria-label="Main navigation">
                 <?php
                     $groups = ["Campus" => ["dashboard" => ["Overview", "overview"]]];
@@ -150,7 +150,7 @@
                     <span class="avatar"><?= e(mb_substr($user["fullname"], 0, 1)) ?></span>
                     <span>
                         <strong><?= e($user["fullname"]) ?></strong>
-                        <small><?= $isAdmin ? "Administrator" : "Student" ?></small>
+                        <small><?= $isAdmin ? "Demo administrator" : "Demo student" ?></small>
                     </span>
                 </a>
                 <form method="post" action="<?= e(url("logout")) ?>" class="logout">
@@ -179,7 +179,7 @@
                         <?= icon("menu") ?>
                     </button>
                     <nav class="breadcrumb" aria-label="Breadcrumb">
-                        <a href="<?= e(url("dashboard")) ?>">Campus</a>
+                        <a href="<?= e(url("dashboard")) ?>">Demo campus</a>
                         <span aria-hidden="true">/</span>
                         <span aria-current="page"><?= e($title) ?></span>
                     </nav>
