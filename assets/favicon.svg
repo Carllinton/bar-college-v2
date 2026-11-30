@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#123e3b"/><text x="15" y="47" font-family="Arial,sans-serif" font-size="44" font-weight="bold" fill="#def282">B</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 92" fill="none">
+  <path d="M6 7h68v42c0 18-19 32-34 38C25 81 6 67 6 49V7Z" fill="#194638" stroke="#C8A45C" stroke-width="3"/>
+  <path d="M12 13h56v35c0 14-15 26-28 32-13-6-28-18-28-32V13Z" stroke="#C8A45C" stroke-opacity=".65"/>
+  <path d="m40 18 1.8 4.7 5 .3-3.8 3.2 1.2 4.8-4.2-2.7-4.2 2.7 1.2-4.8-3.8-3.2 5-.3L40 18Z" fill="#E3C780"/>
+  <rect x="24" y="35" width="32" height="9" rx="2" fill="#865575" stroke="#E3C780"/>
+  <rect x="21" y="45" width="35" height="9" rx="2" fill="#426C9B" stroke="#E3C780"/>
+  <rect x="24" y="55" width="32" height="9" rx="2" fill="#49715A" stroke="#E3C780"/>
+  <path d="M30 36v7m0 3v7m0 3v7m5-24h15m-15 10h15m-15 10h15" stroke="#E8D8AC" stroke-linecap="round"/>
+  <path d="m33 71 7 3 7-3" stroke="#C8A45C" stroke-linecap="round"/>
+</svg>
