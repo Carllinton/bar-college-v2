@@ -45,6 +45,35 @@ final class RedisSessionHandler implements SessionHandlerInterface, SessionUpdat
     }
 
     private function key(string $id): string { return 'barcollege:sessions:' . $id; }
+
+    /**
+     * An account-level, short-lived throttle reduces automated guessing even when
+     * an attacker discards cookies to evade the existing session attempt limit.
+     * Never put raw usernames into Redis keys.
+     */
+    private function attemptKey(string $username): string
+    {
+        return 'barcollege:login-attempts:' . hash('sha256', strtolower(trim($username)));
+    }
+
+    public function isLoginBlocked(string $username): bool
+    {
+        return (int) ($this->redis->get($this->attemptKey($username)) ?: 0) >= 12;
+    }
+
+    public function recordLoginFailure(string $username): void
+    {
+        $key = $this->attemptKey($username);
+        $attempts = $this->redis->incr($key);
+        if ($attempts === 1) {
+            $this->redis->expire($key, 300);
+        }
+    }
+
+    public function clearLoginFailures(string $username): void
+    {
+        $this->redis->del($this->attemptKey($username));
+    }
     public function open(string $path, string $name): bool { return true; }
     public function close(): bool { return true; }
     public function read(string $id): string|false
