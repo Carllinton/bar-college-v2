@@ -12,6 +12,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
         <meta name="theme-color" content="#194638" />
+        <meta name="google-site-verification" content="ULfir5YSeSL-CTne7kzRlqcjqm_9pDIy7U5kCZnXHhE" />
         <title><?= e($title) ?> · BAR College</title>
         <link rel="icon" href="<?= e(app_url("assets/favicon.svg")) ?>" type="image/svg+xml" />
         <link rel="stylesheet" href="<?= e(app_url("main.css", ["v" => "winbar-1"])) ?>" />
