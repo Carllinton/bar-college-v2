@@ -208,6 +208,7 @@
                     © <?= e(date("Y")) ?> BAR College
                     <span class="footer-expanded">· Binary Application Research</span>
                 </span>
+                <span class="demo-footer-label">Academic demo · Fictional institution · No real enrollment</span>
                 <span class="footer-signature">
                     <span class="book-dots" aria-hidden="true">
                         <i></i>
