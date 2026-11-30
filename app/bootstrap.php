@@ -45,6 +45,10 @@ header(
 );
 header("X-Content-Type-Options: nosniff");
 header("Referrer-Policy: same-origin");
+header("Strict-Transport-Security: max-age=31536000; includeSubDomains");
+header("X-Frame-Options: DENY");
+header("Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()");
+header("X-Robots-Tag: noindex, nofollow, noarchive, nosnippet");
 header("Cache-Control: no-store");
 if (isset($_SESSION["last_seen"]) && time() - $_SESSION["last_seen"] > $config["session_timeout"]) {
     unset($_SESSION["user_id"]);
