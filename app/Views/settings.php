@@ -83,8 +83,8 @@
         <span class="feature-icon tone-plum"><?= icon("account") ?></span>
         <h2>Your account details</h2>
         <p>
-            Keep your sign-in details private. For account or profile corrections, contact your
-            college registrar.
+            Use unique credentials created for this WinBAR classroom demo. Do not reuse a real
+            school or personal password. This is a fictional enrollment system.
         </p>
         <dl>
             <dt>Display name</dt>
