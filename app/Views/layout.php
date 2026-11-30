@@ -13,17 +13,19 @@
         <meta name="color-scheme" content="light" />
         <meta name="theme-color" content="#194638" />
         <meta name="google-site-verification" content="ULfir5YSeSL-CTne7kzRlqcjqm_9pDIy7U5kCZnXHhE" />
-        <title><?= e($title) ?> · BAR College</title>
+        <title><?= e($title) ?> · WinBAR School Enrollment Demo</title>
+        <meta name="description" content="BAR College is a fictional school enrollment prototype created by the WinBAR student team. For classroom demonstration only; no official admissions or student records." />
+        <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
         <link rel="icon" href="<?= e(app_url("assets/favicon.svg")) ?>" type="image/svg+xml" />
-        <link rel="stylesheet" href="<?= e(app_url("main.css", ["v" => "winbar-1"])) ?>" />
+        <link rel="stylesheet" href="<?= e(app_url("main.css", ["v" => "winbar-security-2"])) ?>" />
         <script src="<?= e(app_url("assets/app.js", ["v" => "winbar-1"])) ?>" defer></script>
     </head>
     <body class="<?= $isGuest ? "guest" : "portal" ?>">
         <a class="skip" href="#main">Skip to content</a>
         <?php if ($isGuest): ?>
-        <div class="institution-strip" role="region" aria-label="College information">
-            <span>Binary Application Research</span>
-            <span>A WinBAR college experience</span>
+        <div class="institution-strip" role="region" aria-label="Academic project disclosure">
+            <span><strong>WINBAR CLASSROOM PROJECT</strong> · BAR College is fictional</span>
+            <span>No real admissions, enrollment, or student accounts</span>
         </div>
         <header class="site-header">
             <a class="brand" href="<?= e(url("login")) ?>">
@@ -31,12 +33,12 @@
                 <span>
                     BAR
                     <b>College</b>
-                    <small>LEARN. BUILD. BECOME.</small>
+                    <small>FICTIONAL ENROLLMENT DEMO</small>
                 </span>
             </a>
             <nav aria-label="Portal information">
                 <?php if ( $isLogin ): ?>
-                <a href="#how-it-works">Your campus portal</a>
+                <a href="#how-it-works">About this demo</a>
                 <a href="#support">Need help?</a>
                 <?php endif; ?>
                 <a class="button secondary" href="<?= $isLogin ? "#sign-in" : e(url("login")) ?>"><?= icon("account") ?> Sign in</a>
@@ -205,10 +207,10 @@
             </main>
             <footer class="<?= $isGuest ? "site-footer" : "footer" ?>">
                 <span>
-                    © <?= e(date("Y")) ?> BAR College
-                    <span class="footer-expanded">· Binary Application Research</span>
+                    © <?= e(date("Y")) ?> WinBAR Student Project
+                    <span class="footer-expanded">· Fictional BAR College demonstration</span>
                 </span>
-                <span class="demo-footer-label">Academic demo · Fictional institution · No real enrollment</span>
+                <span class="demo-footer-label">For academic testing only · Not a real college or admissions service</span>
                 <span class="footer-signature">
                     <span class="book-dots" aria-hidden="true">
                         <i></i>
