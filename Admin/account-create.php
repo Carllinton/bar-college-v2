@@ -24,7 +24,7 @@ if ($app->isPost()) {
         }
     }
 }
-$options = $app->options();
+$options = $app->options($user);
 view(
     "edit",
     compact("user", "resource", "meta", "id", "row", "options") + [
