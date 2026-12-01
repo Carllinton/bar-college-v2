@@ -61,7 +61,7 @@ final class Validation
                     throw new InvalidArgumentException("Choose Yes or No.");
                 }
             }
-            if ($type === "role" && !in_array($value, ["admin", "student"], true)) {
+            if ($type === "role" && !array_key_exists($value, ROLES)) {
                 throw new InvalidArgumentException("Choose a valid role.");
             }
             if ($type === "password" && strlen($value) < 8) {
