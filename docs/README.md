@@ -29,8 +29,8 @@ All other files are in subfolders. The application still has separate working pa
 Requirements: PHP 8.2 or newer with `pdo_mysql`, `mbstring`, `ctype`, and sessions, plus a MySQL/MariaDB server supporting MyISAM. No Node, Composer, npm installation, CDN, or internet connection is needed to run the app.
 
 1. Extract the `bar-college-v2` folder.
-2. Start MySQL. If the original database already exists, use it. **Do not reimport the SQL into a populated database.** For a new empty installation only, create an empty `online_enroll` database, select it, and import `original.sql` unchanged.
-3. Copy `config/app.example.php` to `config/app.php` and enter your host, port, database name, username, and password. Typical local XAMPP defaults are `127.0.0.1`, port `3306`, database `online_enroll`, username `root`, and an empty password; use your actual values.
+2. Start MySQL. If the original database already exists, use it. **Do not reimport the SQL into a populated database.** For a new empty installation only, create an empty `BAR_enroll` database, select it, and import `original.sql` unchanged.
+3. Copy `config/app.example.php` to `config/app.php` and enter your host, port, database name, username, and password. Typical local XAMPP defaults are `127.0.0.1`, port `3306`, database `BAR_enroll`, username `root`, and an empty password; use your actual values.
 4. From inside `bar-college-v2`, run:
 
 ```sh
@@ -98,7 +98,7 @@ Navigation, form actions, redirects, assets, and print links account for the new
 
 ## Database restriction
 
-`original.sql` is byte-for-byte identical to the uploaded `online_enroll (2).sql`. No schema objects, engines, columns, indexes, or sample values were changed. No migrations or automatic cleanup run. Record changes occur through application forms and validated server-side CRUD.
+`original.sql` is byte-for-byte identical to the uploaded `BAR_enroll (2).sql`. No schema objects, engines, columns, indexes, or sample values were changed. No migrations or automatic cleanup run. Record changes occur through application forms and validated server-side CRUD.
 
 The fixed database still has an 11-character plaintext password field, a 14-character email field, latin1 storage, MyISAM tables, comma-separated subject codes, and no semester or enrollment timestamp. Use fictional information and unique test passwords. This is a classroom reference; the fixed password field cannot hold standard secure password hashes.
 
