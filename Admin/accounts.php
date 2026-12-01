@@ -15,5 +15,7 @@ if ($app->isPost()) {
     redirect("records", ["resource" => $resource]);
 }
 $q = Validation::text($_GET["q"] ?? "", "Search", 100);
-$result = $app->records->listing($meta, $q, max(1, (int) ($_GET["p"] ?? 1)));
+// Admins see and manage student accounts only; superadmins see every account.
+$only = is_superadmin($user) ? [] : ["user_type" => "student"];
+$result = $app->records->listing($meta, $q, max(1, (int) ($_GET["p"] ?? 1)), $only);
 view("records", $result + compact("user", "resource", "meta", "q") + ["title" => $meta["title"]]);
