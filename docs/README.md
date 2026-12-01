@@ -8,7 +8,7 @@ The main folder contains **exactly five files**:
 | `index.php` | Sign-in page |
 | `logout.php` | POST-only sign-out action |
 | `main.css` | All shared, responsive, and print styling |
-| `original.sql` | Unchanged SQL from the professor's original archive |
+| `original.sql` | Original SQL schema and data, with local BAR_enroll selection and a Superadmin demo seed |
 
 All other files are in subfolders. The application still has separate working pages; their functions have not been removed.
 
@@ -29,7 +29,7 @@ All other files are in subfolders. The application still has separate working pa
 Requirements: PHP 8.2 or newer with `pdo_mysql`, `mbstring`, `ctype`, and sessions, plus a MySQL/MariaDB server supporting MyISAM. No Node, Composer, npm installation, CDN, or internet connection is needed to run the app.
 
 1. Extract the `bar-college-v2` folder.
-2. Start MySQL. If the original database already exists, use it. **Do not reimport the SQL into a populated database.** For a new empty installation only, create an empty `BAR_enroll` database, select it, and import `original.sql` unchanged.
+2. Start MySQL. If the original database already exists, use it. **Do not reimport the SQL into a populated database.** For a new empty installation only, create an empty `BAR_enroll` database, select it, and import `original.sql` (which selects `BAR_enroll` and includes a separate superadmin seed).
 3. Copy `config/app.example.php` to `config/app.php` and enter your host, port, database name, username, and password. Typical local XAMPP defaults are `127.0.0.1`, port `3306`, database `BAR_enroll`, username `root`, and an empty password; use your actual values.
 4. From inside `bar-college-v2`, run:
 
@@ -67,28 +67,31 @@ Do not run a plain `php -S` command without the supplied gatekeeper, or expose t
 
 | Role | Username | Password |
 | --- | --- | --- |
-| Administrator | `admins` | `admins` |
-| Student | `dennis` | `123456` |
+| Superadmin | `superadmin` | Generated on import; retrieve locally (see below) |
+| Admin / Teacher | `admins` | `admins` |
+| Student / Learner | `dennis` | `123456` |
 
-These are the original SQL's accounts. No new accounts were inserted into the delivered dump. The supplied student has repeated enrollment requests and mismatched account/profile names, which remain for explicit registrar review.
+The original administrator and student are preserved. The local XAMPP dump also seeds a separate Superadmin using a generated password. The supplied student has repeated enrollment requests and mismatched account/profile names, which remain for explicit registrar review.
 
 ## User roles
 
 | Role | `user_type` | Access |
 | --- | --- | --- |
-| Super administrator | `superadmin` | Everything an administrator can do, plus creating, editing, and deleting administrator and super administrator accounts |
-| Administrator | `admin` | Registrar pages: students, subjects, programs, sections, schedules, enrollment review, and **student** accounts only |
-| Student | `student` | Own profile, subject selection, enrollment history, and printable record |
+| Superadmin | `superadmin` | Everything an administrator can do, plus creating, editing, and deleting administrator and super administrator accounts |
+| Admin / Teacher | `admin` | Registrar pages: students, subjects, programs, sections, schedules, enrollment review, and **student** accounts only |
+| Student / Learner | `student` | Own profile, subject selection, enrollment history, and printable record |
 
-The original dump has no super administrator, and `original.sql` stays unchanged. After importing it, run `docs/add-superadmin.sql` once (phpMyAdmin's Import or SQL tab, or the MySQL client) to promote the original administrator:
+The XAMPP SQL automatically seeds a separate `superadmin` account with a randomly generated 11-character password. After importing, run the following query in phpMyAdmin's SQL tab **on your local database** and keep the password private:
 
 ```sql
-UPDATE usertbl SET user_type = 'superadmin' WHERE username = 'admins' AND user_type = 'admin';
+SELECT username, password, user_type FROM usertbl WHERE username = 'superadmin';
 ```
 
-To add a separate `superadmin` account as well, put an 8–11 character password into `docs/add-superadmin-account.sql` and run it. Do not commit the edited file. The script inserts nothing while the password is blank.
+Use `superadmin` and the returned password at the login page. The other two accounts retain the `admin` and `student` database role values. These represent the Admin / Teacher and Student / Learner roles in the user interface. No schema changes are required.
 
-Then sign in as a super administrator and create any other administrator accounts from **Accounts**. At least one super administrator must always remain, and no one can change their own role or delete their own account.
+The optional `docs/add-superadmin.sql` script promotes `admins` to Superadmin and is **not required for this XAMPP package**. The optional `docs/add-superadmin-account.sql` script is likewise unnecessary on a fresh import, because the dedicated account already exists.
+
+At least one super administrator must always remain, and no one can change their own role or delete their own account.
 
 ## First walkthrough
 
@@ -98,7 +101,7 @@ Navigation, form actions, redirects, assets, and print links account for the new
 
 ## Database restriction
 
-`original.sql` is byte-for-byte identical to the uploaded `BAR_enroll (2).sql`. No schema objects, engines, columns, indexes, or sample values were changed. No migrations or automatic cleanup run. Record changes occur through application forms and validated server-side CRUD.
+The XAMPP version of `original.sql` preserves the original schema objects, engines, columns, and indexes, but changes the database name to `BAR_enroll` and includes one local Superadmin seed. Original administrator and student rows are preserved. No migrations or automatic cleanup run. Record changes occur through application forms and validated server-side CRUD.
 
 The fixed database still has an 11-character plaintext password field, a 14-character email field, latin1 storage, MyISAM tables, comma-separated subject codes, and no semester or enrollment timestamp. Use fictional information and unique test passwords. This is a classroom reference; the fixed password field cannot hold standard secure password hashes.
 
