@@ -86,7 +86,9 @@ The original dump has no super administrator, and `original.sql` stays unchanged
 UPDATE usertbl SET user_type = 'superadmin' WHERE username = 'admins' AND user_type = 'admin';
 ```
 
-Then sign in as `admins` and create any other administrator accounts from **Accounts**. At least one super administrator must always remain, and no one can change their own role or delete their own account.
+To add a separate `superadmin` account as well, put an 8–11 character password into `docs/add-superadmin-account.sql` and run it. Do not commit the edited file. The script inserts nothing while the password is blank.
+
+Then sign in as a super administrator and create any other administrator accounts from **Accounts**. At least one super administrator must always remain, and no one can change their own role or delete their own account.
 
 ## First walkthrough
 
