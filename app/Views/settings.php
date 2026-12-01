@@ -53,7 +53,7 @@
                 </button>
             </div>
             <small class="muted" id="password-hint">
-                8 to 11 characters. Use a unique classroom password.
+                8 to 11 characters. Use a unique password.
             </small>
             <label for="confirm-password">Confirm new password</label>
             <div class="password-wrap">
@@ -83,8 +83,8 @@
         <span class="feature-icon tone-plum"><?= icon("account") ?></span>
         <h2>Your account details</h2>
         <p>
-            Use unique credentials created for this WinBAR classroom demo. Do not reuse a real
-            school or personal password. This is a fictional enrollment system.
+            Use a unique password for this account and keep it private. Do not reuse a
+            password from another site.
         </p>
         <dl>
             <dt>Display name</dt>

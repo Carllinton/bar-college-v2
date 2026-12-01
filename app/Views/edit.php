@@ -16,7 +16,7 @@
 </div>
 <?php endif; ?>
 <?php if ($resource === "accounts"): ?>
-<div class="notice">Use a unique classroom password for this account. <?= $id ? "Leave the password blank to keep it unchanged." : "New passwords must be 8 to 11 characters." ?></div>
+<div class="notice">Use a unique password for this account. <?= $id ? "Leave the password blank to keep it unchanged." : "New passwords must be 8 to 11 characters." ?></div>
 <?php endif; ?>
 <?php if ($resource === "schedules"): ?>
 <div class="notice">
