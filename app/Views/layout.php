@@ -1,6 +1,7 @@
 <?php
     $isGuest = empty($user);
-    $isAdmin = !$isGuest && $user["user_type"] === "admin";
+    $isAdmin = !$isGuest && is_staff($user);
+    $roleLabel = $isGuest ? "" : role_label($user["user_type"]);
     $flash = $_SESSION["flash"] ?? null;
     unset($_SESSION["flash"]);
     $isLogin = $isGuest && $title === "Sign in";
@@ -62,7 +63,7 @@
                     <?= icon("close") ?>
                 </button>
             </div>
-            <div class="portal-label"><?= $isAdmin ? "Registrar" : "Student" ?> portal</div>
+            <div class="portal-label"><?= is_superadmin($user) ? "Super administrator" : ($isAdmin ? "Registrar" : "Student") ?> portal</div>
             <nav aria-label="Main navigation">
                 <?php
                     $groups = ["Campus" => ["dashboard" => ["Overview", "overview"]]];
@@ -146,7 +147,7 @@
                     <span class="avatar"><?= e(mb_substr($user["fullname"], 0, 1)) ?></span>
                     <span>
                         <strong><?= e($user["fullname"]) ?></strong>
-                        <small><?= $isAdmin ? "Administrator" : "Student" ?></small>
+                        <small><?= e($roleLabel) ?></small>
                     </span>
                 </a>
                 <form method="post" action="<?= e(url("logout")) ?>" class="logout">
