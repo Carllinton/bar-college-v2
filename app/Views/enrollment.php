@@ -65,7 +65,7 @@
     </p>
 </article>
 
-<?php if ($user["user_type"] === "admin" && empty($printOnly)): ?>
+<?php if (is_staff($user) && empty($printOnly)): ?>
 <section class="card card-pad enrollment-history print-controls registrar-actions">
     <div>
         <h2>Registrar actions</h2>
