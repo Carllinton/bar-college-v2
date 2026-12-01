@@ -80,10 +80,10 @@ These are the original SQL's accounts. No new accounts were inserted into the de
 | Administrator | `admin` | Registrar pages: students, subjects, programs, sections, schedules, enrollment review, and **student** accounts only |
 | Student | `student` | Own profile, subject selection, enrollment history, and printable record |
 
-The original dump has no super administrator. After importing `original.sql`, promote the original administrator once (in phpMyAdmin's SQL tab or the MySQL client):
+The original dump has no super administrator, and `original.sql` stays unchanged. After importing it, run `docs/add-superadmin.sql` once (phpMyAdmin's Import or SQL tab, or the MySQL client) to promote the original administrator:
 
 ```sql
-UPDATE usertbl SET user_type = 'superadmin' WHERE username = 'admins';
+UPDATE usertbl SET user_type = 'superadmin' WHERE username = 'admins' AND user_type = 'admin';
 ```
 
 Then sign in as `admins` and create any other administrator accounts from **Accounts**. At least one super administrator must always remain, and no one can change their own role or delete their own account.
