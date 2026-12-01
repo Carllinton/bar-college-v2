@@ -9,8 +9,8 @@ function e(mixed $value): string
 /** Account roles stored in usertbl.user_type, highest access first. */
 const ROLES = [
     "superadmin" => "Super administrator",
-    "admin" => "Administrator",
-    "student" => "Student",
+    "admin" => "Admin / Teacher",
+    "student" => "Student / Learner",
 ];
 
 /** Superadmins and admins share the registrar pages; only superadmins manage staff accounts. */
