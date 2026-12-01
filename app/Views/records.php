@@ -59,7 +59,7 @@
                 <?php foreach ($rows as $row): ?>
                 <tr>
                     <?php foreach ($meta["columns"] as $key => $label): ?>
-                    <td><?= e($row[$key]) ?></td>
+                    <td><?= e($key === "user_type" ? role_label((string) $row[$key]) : $row[$key]) ?></td>
                     <?php endforeach; ?>
                     <td class="actions">
                         <a class="text-link" href="<?= e(url("edit", ["resource" => $resource, "id" => $row[$meta["key"]]])) ?>">Edit</a>
