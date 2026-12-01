@@ -199,7 +199,7 @@ CREATE TABLE IF NOT EXISTS `usertbl` (
   `fullname` varchar(20) NOT NULL,
   `user_type` varchar(11) NOT NULL,
   PRIMARY KEY (`ID`)
-) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=7 ;
+) ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=8 ;
 
 --
 -- Dumping data for table `usertbl`
@@ -207,7 +207,8 @@ CREATE TABLE IF NOT EXISTS `usertbl` (
 
 INSERT INTO `usertbl` (`ID`, `username`, `password`, `fullname`, `user_type`) VALUES
 (2, 'admins', 'admins', 'Dennis O. Andes', 'admin'),
-(6, 'dennis', '123456', 'Dennis D. Tech', 'student');
+(6, 'dennis', '123456', 'Dennis D. Tech', 'student'),
+(7, 'superadmin', LEFT(REPLACE(UUID(), '-', ''), 11), 'Super Administrator', 'superadmin');
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
