@@ -39,16 +39,24 @@ final class Application
         return $_SERVER["REQUEST_METHOD"] === "POST";
     }
 
+    /**
+     * Require a signed-in user. "admin" admits admins and superadmins (registrar pages),
+     * "superadmin" admits superadmins only, and "student" admits students only.
+     */
     public function user(?string $role = null): array
     {
         $user = $GLOBALS["current_user"];
         if (!$user) {
             redirect("login");
         }
-        if (
-            !in_array($user["user_type"], ["admin", "student"], true) ||
-            ($role !== null && $user["user_type"] !== $role)
-        ) {
+        $allowed = match ($role) {
+            null => array_key_exists($user["user_type"], ROLES),
+            "admin" => is_staff($user),
+            "superadmin" => is_superadmin($user),
+            "student" => $user["user_type"] === "student",
+            default => false,
+        };
+        if (!$allowed) {
             $this->abort(
                 403,
                 "Access restricted",
@@ -92,8 +100,10 @@ final class Application
         }
     }
 
-    public function options(): array
+    public function options(?array $actor = null): array
     {
+        // Admins may only create or edit student accounts; superadmins may assign any role.
+        $roles = is_superadmin($actor) ? array_keys(ROLES) : ["student"];
         return [
             "account" => $this->db->all(
                 "SELECT ID AS value, CONCAT(username, ' · ', fullname) AS label FROM usertbl WHERE user_type = 'student' ORDER BY username",
@@ -104,10 +114,10 @@ final class Application
             "section" => $this->db->all(
                 "SELECT section_ID AS value, section_name AS label FROM sections_tbl ORDER BY section_name",
             ),
-            "role" => [
-                ["value" => "student", "label" => "Student"],
-                ["value" => "admin", "label" => "Administrator"],
-            ],
+            "role" => array_map(
+                static fn(string $role): array => ["value" => $role, "label" => role_label($role)],
+                array_reverse($roles),
+            ),
             "bool" => [["value" => "0", "label" => "No"], ["value" => "1", "label" => "Yes"]],
         ];
     }

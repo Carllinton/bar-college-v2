@@ -46,12 +46,23 @@ rejects(
             "username" => "demo",
             "password" => "Demo12345",
             "fullname" => "Demo",
-            "user_type" => "superadmin",
+            "user_type" => "owner",
         ],
         false,
     ),
     "role allowlist",
 );
+foreach (array_keys(ROLES) as $role) {
+    $v = Validation::fields(
+        $meta,
+        ["username" => "demo", "password" => "Demo12345", "fullname" => "Demo", "user_type" => $role],
+        false,
+    );
+    check($v["user_type"] === $role, "$role role accepted");
+}
+check(is_staff(["user_type" => "superadmin"]) && is_staff(["user_type" => "admin"]), "both admin roles are staff");
+check(!is_staff(["user_type" => "student"]) && !is_staff(null), "students and guests are not staff");
+check(is_superadmin(["user_type" => "superadmin"]) && !is_superadmin(["user_type" => "admin"]), "only superadmin is superadmin");
 $v = Validation::fields(
     $meta,
     ["username" => "demo", "password" => "", "fullname" => "Demo", "user_type" => "student"],

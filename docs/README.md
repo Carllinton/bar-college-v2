@@ -72,6 +72,22 @@ Do not run a plain `php -S` command without the supplied gatekeeper, or expose t
 
 These are the original SQL's accounts. No new accounts were inserted into the delivered dump. The supplied student has repeated enrollment requests and mismatched account/profile names, which remain for explicit registrar review.
 
+## User roles
+
+| Role | `user_type` | Access |
+| --- | --- | --- |
+| Super administrator | `superadmin` | Everything an administrator can do, plus creating, editing, and deleting administrator and super administrator accounts |
+| Administrator | `admin` | Registrar pages: students, subjects, programs, sections, schedules, enrollment review, and **student** accounts only |
+| Student | `student` | Own profile, subject selection, enrollment history, and printable record |
+
+The original dump has no super administrator. After importing `original.sql`, promote the original administrator once (in phpMyAdmin's SQL tab or the MySQL client):
+
+```sql
+UPDATE usertbl SET user_type = 'superadmin' WHERE username = 'admins';
+```
+
+Then sign in as `admins` and create any other administrator accounts from **Accounts**. At least one super administrator must always remain, and no one can change their own role or delete their own account.
+
 ## First walkthrough
 
 Sign in as administrator. Create a student account in `Admin/account-create.php`, then link it to a profile in `Admin/student-create.php`. Use the same program code in the profile and subject catalog. Sign in as the student, select subjects in `student/enroll.php`, and submit. Return as administrator to review and approve the request. The student can then open and print the enrollment record.

@@ -6,6 +6,29 @@ function e(mixed $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
 }
 
+/** Account roles stored in usertbl.user_type, highest access first. */
+const ROLES = [
+    "superadmin" => "Super administrator",
+    "admin" => "Administrator",
+    "student" => "Student",
+];
+
+/** Superadmins and admins share the registrar pages; only superadmins manage staff accounts. */
+function is_staff(?array $user): bool
+{
+    return in_array($user["user_type"] ?? "", ["superadmin", "admin"], true);
+}
+
+function is_superadmin(?array $user): bool
+{
+    return ($user["user_type"] ?? "") === "superadmin";
+}
+
+function role_label(string $role): string
+{
+    return ROLES[$role] ?? $role;
+}
+
 function resource_file(string $resource): string
 {
     return match ($resource) {
@@ -40,7 +63,7 @@ function app_url(string $path, array $params = []): string
 // Build links to actual pages in their role-specific folders; this does not dispatch requests.
 function url(string $page, array $params = []): string
 {
-    $isAdmin = ($GLOBALS["current_user"]["user_type"] ?? "") === "admin";
+    $isAdmin = is_staff($GLOBALS["current_user"] ?? null);
     $resource = (string) ($params["resource"] ?? "");
     $id = (int) ($params["id"] ?? 0);
     $file = match ($page) {

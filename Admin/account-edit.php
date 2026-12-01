@@ -8,7 +8,8 @@ $resource = "accounts";
 $meta = Catalog::get($resource);
 $id = query_id();
 $row = $app->records->find($meta, $id);
-if (!$row) {
+if (!$row || (!is_superadmin($user) && $row["user_type"] !== "student")) {
+    // Admins cannot open staff accounts; hide them as if absent.
     $app->abort(404, "Record not found", "This record is no longer available.");
 }
 unset($row["password"]);
@@ -28,7 +29,7 @@ if ($app->isPost()) {
         }
     }
 }
-$options = $app->options();
+$options = $app->options($user);
 view(
     "edit",
     compact("user", "resource", "meta", "id", "row", "options") + [

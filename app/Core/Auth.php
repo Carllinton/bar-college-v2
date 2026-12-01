@@ -22,7 +22,7 @@ final class Auth
         $row = count($users) === 1 ? $users[0] : null;
         if (
             !$row ||
-            !in_array($row["user_type"], ["admin", "student"], true) ||
+            !array_key_exists($row["user_type"], ROLES) ||
             !hash_equals((string) $row["password"], $password)
         ) {
             return false;

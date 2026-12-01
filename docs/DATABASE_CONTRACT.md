@@ -66,7 +66,9 @@ These rows are not silently repaired. The registrar can open pending requests, r
 - Referenced subjects cannot be deleted; their code, units, and program are locked.
 - Programs referenced by students, subjects, or sections cannot be renamed/deleted.
 - Sections/subjects with legacy schedule references cannot be deleted until those schedules are removed. Their program edits cannot create a mismatch with scheduled subjects/sections.
-- The current administrator cannot delete or demote themselves; at least one administrator must remain.
+- `usertbl.user_type` accepts three roles: `superadmin`, `admin`, and `student` (all fit the original 11-character column; no schema change).
+- Superadmins and admins share every registrar page. Only a superadmin can view, create, edit, or delete `admin`/`superadmin` accounts or assign those roles; admins manage student accounts only.
+- No one can delete their own account or change their own role; at least one superadmin must remain.
 
 All restrictions are implemented in PHP. Do not claim they are foreign keys or schema constraints.
 

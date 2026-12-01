@@ -28,6 +28,34 @@ final class Registry
             "That value is already in use: " . $column . ".",
         );
     }
+    /**
+     * Superadmins manage every account. Admins manage student accounts only: they cannot
+     * touch staff accounts or give anyone a staff role.
+     */
+    private function ensureCanManage(int $actor, ?array $target, string $newRole): void
+    {
+        $actorRole = $this->db->one("SELECT user_type FROM usertbl WHERE ID = ?", [$actor])[
+            "user_type"
+        ] ?? "";
+        if ($actorRole === "superadmin") {
+            return;
+        }
+        $this->ensure(
+            $actorRole === "admin" &&
+                $newRole === "student" &&
+                (!$target || $target["user_type"] === "student"),
+            "Only a super administrator can manage administrator accounts.",
+        );
+    }
+    private function ensureAnotherSuperadmin(): void
+    {
+        $this->ensure(
+            (int) $this->db->one(
+                "SELECT COUNT(*) AS n FROM usertbl WHERE user_type = 'superadmin'",
+            )["n"] > 1,
+            "Keep at least one super administrator.",
+        );
+    }
     private function subjectUsed(string $code): bool
     {
         foreach ($this->db->all("SELECT subjects FROM student_subject") as $row) {
@@ -47,9 +75,10 @@ final class Registry
             switch ($resource) {
                 case "accounts":
                     $this->unique("usertbl", "username", $v["username"], "ID", $id);
+                    $this->ensureCanManage($actor, $old, $v["user_type"]);
                     $this->ensure(
-                        !$id || $id !== $actor || $v["user_type"] === "admin",
-                        "You cannot remove your own administrator access.",
+                        !$id || $id !== $actor || $v["user_type"] === $old["user_type"],
+                        "You cannot change your own role.",
                     );
                     $this->ensure(
                         $v["user_type"] === "student" ||
@@ -58,13 +87,12 @@ final class Registry
                             ]),
                         "An account linked to a student profile must retain the student role.",
                     );
-                    if ($old && $old["user_type"] === "admin" && $v["user_type"] !== "admin") {
-                        $this->ensure(
-                            (int) $this->db->one(
-                                "SELECT COUNT(*) AS n FROM usertbl WHERE user_type = 'admin'",
-                            )["n"] > 1,
-                            "Keep at least one administrator.",
-                        );
+                    if (
+                        $old &&
+                        $old["user_type"] === "superadmin" &&
+                        $v["user_type"] !== "superadmin"
+                    ) {
+                        $this->ensureAnotherSuperadmin();
                     }
                     break;
                 case "students":
@@ -217,19 +245,15 @@ final class Registry
             switch ($resource) {
                 case "accounts":
                     $this->ensure($id !== $actor, "You cannot delete your own account.");
+                    $this->ensureCanManage($actor, $old, "student");
                     $this->ensure(
                         !$this->db->one("SELECT ID FROM studenttbl WHERE accountID = ?", [
                             (string) $id,
                         ]),
                         "Remove the linked student profile first.",
                     );
-                    if ($old["user_type"] === "admin") {
-                        $this->ensure(
-                            (int) $this->db->one(
-                                "SELECT COUNT(*) AS n FROM usertbl WHERE user_type = 'admin'",
-                            )["n"] > 1,
-                            "Keep at least one administrator.",
-                        );
+                    if ($old["user_type"] === "superadmin") {
+                        $this->ensureAnotherSuperadmin();
                     }
                     break;
                 case "students":

@@ -92,7 +92,7 @@
             <dt>Username</dt>
             <dd><?= e($user["username"]) ?></dd>
             <dt>Account type</dt>
-            <dd><?= e(ucfirst($user["user_type"])) ?></dd>
+            <dd><?= e(role_label($user["user_type"])) ?></dd>
         </dl>
     </aside>
 </div>
