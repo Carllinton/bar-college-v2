@@ -21,7 +21,7 @@ if ($app->isPost()) {
         $limiter instanceof \BarCollege\Session\RedisSessionHandler &&
         $limiter->isLoginBlocked($username)
     ) {
-        flash("Too many attempts for this demo account. Try again in five minutes.", "error");
+        flash("Too many attempts for this account. Try again in five minutes.", "error");
         redirect("login");
     }
     if (
