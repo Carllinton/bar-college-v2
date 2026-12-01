@@ -2,7 +2,7 @@
     <div>
         <span class="eyebrow">ACADEMICS, IN ONE PLACE</span>
         <h1><?= e($title) ?>.</h1>
-        <p class="muted"><?= $user["user_type"] === "admin" ? "Open each request to inspect its subjects and approve it." : "Follow the status of your submitted subjects." ?></p>
+        <p class="muted"><?= is_staff($user) ? "Open each request to inspect its subjects and approve it." : "Follow the status of your submitted subjects." ?></p>
     </div>
     <?php if ( $user["user_type"] === "student" ): ?>
     <a class="button" href="<?= e(url("enroll")) ?>">Choose subjects <?= icon("arrow") ?></a>
@@ -11,8 +11,8 @@
 <section class="card enrollment-history" data-enrollment-directory>
     <div class="card-heading">
         <div>
-            <h2><?= $user["user_type"] === "admin" ? "Requests directory" : "My requests" ?></h2>
-            <p class="muted"><?= $user["user_type"] === "admin" ? "Showing up to 250 latest records. Open a record to review its subject details." : "A submitted request stays pending until approved." ?></p>
+            <h2><?= is_staff($user) ? "Requests directory" : "My requests" ?></h2>
+            <p class="muted"><?= is_staff($user) ? "Showing up to 250 latest records. Open a record to review its subject details." : "A submitted request stays pending until approved." ?></p>
         </div>
         <span class="count-pill"><?= e(count($rows)) ?></span>
     </div>
