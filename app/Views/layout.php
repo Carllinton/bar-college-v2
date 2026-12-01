@@ -63,7 +63,7 @@
                     <?= icon("close") ?>
                 </button>
             </div>
-            <div class="portal-label"><?= is_superadmin($user) ? "Super administrator" : ($isAdmin ? "Registrar" : "Student") ?> portal</div>
+            <div class="portal-label"><?= is_superadmin($user) ? "Superadmin" : ($isAdmin ? "Admin / Teacher" : "Student / Learner") ?> portal</div>
             <nav aria-label="Main navigation">
                 <?php
                     $groups = ["Campus" => ["dashboard" => ["Overview", "overview"]]];
