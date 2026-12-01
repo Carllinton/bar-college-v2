@@ -9,22 +9,29 @@ final class Records
     {
         return $this->db->one("SELECT * FROM `{$meta["table"]}` WHERE `{$meta["key"]}` = ?", [$id]);
     }
-    public function listing(array $meta, string $search, int $page): array
+    /** @param array<string, string> $only Exact-match column filters; column names must come from code, never input. */
+    public function listing(array $meta, string $search, int $page, array $only = []): array
     {
-        $where = "";
+        $conditions = [];
         $params = [];
+        foreach ($only as $column => $value) {
+            $conditions[] = "`$column` = ?";
+            $params[] = $value;
+        }
         if ($search !== "") {
-            $where =
-                " WHERE " .
+            $conditions[] =
+                "(" .
                 implode(
                     " OR ",
                     array_map(
                         static fn($column) => "`$column` LIKE ?",
                         array_keys($meta["columns"]),
                     ),
-                );
-            $params = array_fill(0, count($meta["columns"]), "%" . $search . "%");
+                ) .
+                ")";
+            $params = [...$params, ...array_fill(0, count($meta["columns"]), "%" . $search . "%")];
         }
+        $where = $conditions ? " WHERE " . implode(" AND ", $conditions) : "";
         $count = (int) $this->db->one(
             "SELECT COUNT(*) AS n FROM `{$meta["table"]}`" . $where,
             $params,
