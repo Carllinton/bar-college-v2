@@ -7,7 +7,7 @@ This package uses the latest code from `main` with BAR_enroll as the local datab
 1. Extract the downloaded ZIP and rename the extracted top-level directory to `bar-college-v2`.
 2. Copy `bar-college-v2` into your XAMPP `htdocs` folder, e.g. `C:\xampp\htdocs\bar-college-v2` or `C:\xampp_new\htdocs\bar-college-v2`.
 3. Start **Apache** and **MySQL** in XAMPP.
-4. Open phpMyAdmin. Import `original.sql` into your local MySQL server. The file now contains `CREATE DATABASE IF NOT EXISTS BAR_enroll;` and `USE BAR_enroll;`. It keeps the original tables, columns and seeded records.
+4. Open phpMyAdmin. Import `original.sql` into your local MySQL server. The file now contains `CREATE DATABASE IF NOT EXISTS BAR_enroll;` and `USE BAR_enroll;`. It preserves the original table structures and existing seed records, and adds a separate superadmin account with a locally generated password.
 5. `config/app.php` is included and defaults to MySQL at `127.0.0.1:3306`, database `BAR_enroll`, username `root`, blank password. Change this file if your MySQL connection differs.
 6. Apache security configuration is in `server/apache-bar-college.conf`. Add a line to the end of your XAMPP `apache/conf/httpd.conf`: 
     `Include "C:/xampp/htdocs/bar-college-v2/server/apache-bar-college.conf"`
@@ -17,18 +17,28 @@ This package uses the latest code from `main` with BAR_enroll as the local datab
 
 ## Initial demo logins
 
-- Administrator: username `admins`, password `admins`.
-- Student: username `dennis`, password `123456`.
+- **Superadmin**: username `superadmin`. The SQL generates a unique 11-character password on import; retrieve it in phpMyAdmin using the query below. Do not share screenshots displaying it.
+- **Admin / Teacher**: username `admins`, password `admins`.
+- **Student / Learner**: username `dennis`, password `123456`.
 
-## Superadmin
+## Superadmin password (local only)
 
-- The application contains the superadmin/admin/student roles.
-- The original database has no superadmin account. Run `docs/add-superadmin.sql` in phpMyAdmin after import to promote the `admins` account. Or run `docs/add-superadmin-account.sql` after adding an 8–11 character, private demo password; do not commit this password to GitHub.
+Once the import finishes, select the `BAR_enroll` database, open SQL in phpMyAdmin and run:
+
+```sql
+SELECT username, password, user_type FROM usertbl WHERE username = 'superadmin';
+```
+
+Record the generated password privately and use it to sign in as `superadmin`. Never commit or publish that value. The underlying legacy SQL schema stores passwords as plaintext; use only for local classroom demos.
+
+**Role values in the unchanged table** are `superadmin`, `admin`, and `student`. They display as **Superadmin**, **Admin / Teacher**, and **Student / Learner**, respectively. The full display labels are not stored in `user_type`, whose maximum length is 11.
+
+- Do **not** run `docs/add-superadmin.sql` on a fresh import; it promotes the existing `admins` account and is unnecessary when the separate `superadmin` account already exists.
 - No live Railway data or accounts are included in this ZIP.
 
 ## Notes
 
 - All styling remains in `main.css`.
 - Main folder file count is five: `conn.php`, `index.php`, `logout.php`, `main.css`, `original.sql`.
-- The SQL file was changed **only** to create/select `BAR_enroll` and correct the database-name comment. Original table definitions and seed data remain unchanged.
+- The SQL file creates/selects `BAR_enroll` and includes one new Superadmin seed account with a generated password. The existing tables, columns and two original demo accounts are unchanged.
 - For classroom demo purposes only: the legacy schema stores passwords as plain text and limits them to 11 characters.
