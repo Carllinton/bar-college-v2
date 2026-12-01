@@ -16,7 +16,11 @@ SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO";
 /*!40101 SET NAMES utf8 */;
 
 --
--- Database: `online_enroll`
+-- Database: `BAR_enroll`
+
+-- Create and select the local database; no tables or columns have been changed.
+CREATE DATABASE IF NOT EXISTS `BAR_enroll`;
+USE `BAR_enroll`;
 --
 
 -- --------------------------------------------------------
