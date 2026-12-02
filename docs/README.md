@@ -67,11 +67,11 @@ Do not run a plain `php -S` command without the supplied gatekeeper, or expose t
 
 | Role | Username | Password |
 | --- | --- | --- |
-| Superadmin | `superadmin` | Generated on import; retrieve locally (see below) |
+| Superadmin | `superadmin` | `admin123` (local classroom demo only) |
 | Admin / Teacher | `admins` | `admins` |
 | Student / Learner | `dennis` | `123456` |
 
-The original administrator and student are preserved. The local XAMPP dump also seeds a separate Superadmin using a generated password. The supplied student has repeated enrollment requests and mismatched account/profile names, which remain for explicit registrar review.
+The original administrator and student are preserved. The local XAMPP dump also seeds a separate Superadmin with the same fixed classroom-demo password on every fresh import. The supplied student has repeated enrollment requests and mismatched account/profile names, which remain for explicit registrar review.
 
 ## User roles
 
@@ -81,13 +81,11 @@ The original administrator and student are preserved. The local XAMPP dump also 
 | Admin / Teacher | `admin` | Registrar pages: students, subjects, programs, sections, schedules, enrollment review, and **student** accounts only |
 | Student / Learner | `student` | Own profile, subject selection, enrollment history, and printable record |
 
-The XAMPP SQL automatically seeds a separate `superadmin` account with a randomly generated 11-character password. After importing, run the following query in phpMyAdmin's SQL tab **on your local database** and keep the password private:
+The XAMPP SQL automatically seeds a separate `superadmin` account with the fixed password `admin123`, so new local imports consistently provide the same classroom-demo credentials.
 
-```sql
-SELECT username, password, user_type FROM usertbl WHERE username = 'superadmin';
-```
+If you already imported the database using the previous random-password version, select `BAR_enroll` in phpMyAdmin and run `UPDATE usertbl SET password = 'admin123' WHERE username = 'superadmin' AND user_type = 'superadmin';` without reimporting the whole dump. This is for local class demonstrations only: the password is publicly documented and the legacy database stores it in plaintext.
 
-Use `superadmin` and the returned password at the login page. The other two accounts retain the `admin` and `student` database role values. These represent the Admin / Teacher and Student / Learner roles in the user interface. No schema changes are required.
+The other two accounts retain the `admin` and `student` database role values, shown as **Admin / Teacher** and **Student / Learner**. The existing SQL table schema remains unchanged.
 
 The optional `docs/add-superadmin.sql` script promotes `admins` to Superadmin and is **not required for this XAMPP package**. The optional `docs/add-superadmin-account.sql` script is likewise unnecessary on a fresh import, because the dedicated account already exists.
 
