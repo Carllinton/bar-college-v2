@@ -17,19 +17,23 @@ This package uses the latest code from `main` with BAR_enroll as the local datab
 
 ## Initial demo logins
 
-- **Superadmin**: username `superadmin`. The SQL generates a unique 11-character password on import; retrieve it in phpMyAdmin using the query below. Do not share screenshots displaying it.
+- **Superadmin**: username `superadmin`, password `admin123` (fixed classroom demo credential for fresh imports).
 - **Admin / Teacher**: username `admins`, password `admins`.
 - **Student / Learner**: username `dennis`, password `123456`.
 
-## Superadmin password (local only)
+## Superadmin password
 
-Once the import finishes, select the `BAR_enroll` database, open SQL in phpMyAdmin and run:
+For fresh `BAR_enroll` imports, sign in with username `superadmin` and password `admin123`. The password is stored as a literal in the seed, so importing on another computer will not generate a different password.
+
+**Existing installations:** A database you imported previously keeps its already-saved password. To change just the existing local Superadmin account without reinstalling or losing data, select `BAR_enroll` in phpMyAdmin and run:
 
 ```sql
-SELECT username, password, user_type FROM usertbl WHERE username = 'superadmin';
+UPDATE usertbl
+SET password = 'admin123'
+WHERE username = 'superadmin' AND user_type = 'superadmin';
 ```
 
-Record the generated password privately and use it to sign in as `superadmin`. Never commit or publish that value. The underlying legacy SQL schema stores passwords as plaintext; use only for local classroom demos.
+This fixed password is publicly documented and appropriate only for a disposable classroom demonstration on localhost. Do not use it for publicly accessible systems or reuse it for real accounts.
 
 **Role values in the unchanged table** are `superadmin`, `admin`, and `student`. They display as **Superadmin**, **Admin / Teacher**, and **Student / Learner**, respectively. The full display labels are not stored in `user_type`, whose maximum length is 11.
 
