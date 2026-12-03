@@ -8,22 +8,53 @@ final class Database
     public readonly PDO $pdo;
     public function __construct(array $config)
     {
-        $this->pdo = new PDO(
-            sprintf(
-                "mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4",
-                $config["host"],
-                $config["port"],
-                $config["name"],
-            ),
-            $config["username"],
-            $config["password"],
-            [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_EMULATE_PREPARES => false,
-            ],
-        );
-        $this->pdo->exec("SET SESSION sql_mode = 'STRICT_ALL_TABLES,NO_ENGINE_SUBSTITUTION'");
+        if (!extension_loaded("pdo_mysql")) {
+            throw new RuntimeException(
+                "The pdo_mysql PHP extension is disabled. Enable extension=pdo_mysql in the active XAMPP php.ini and restart Apache.",
+            );
+        }
+
+        $host = (string) $config["host"];
+        $port = (int) $config["port"];
+        // Only on a local XAMPP installation, try the most common alternate MySQL ports.
+        // Production always uses its explicitly configured database endpoint.
+        $local = getenv("APP_ENV") !== "production" &&
+            in_array(strtolower($host), ["127.0.0.1", "localhost", "::1"], true);
+        $ports = $local ? array_values(array_unique([$port, 3306, 3307, 3308])) : [$port];
+        $lastError = null;
+
+        foreach ($ports as $candidatePort) {
+            try {
+                $connection = new PDO(
+                    sprintf(
+                        "mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4",
+                        $host,
+                        $candidatePort,
+                        $config["name"],
+                    ),
+                    $config["username"],
+                    $config["password"],
+                    [
+                        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                        PDO::ATTR_EMULATE_PREPARES => false,
+                        PDO::ATTR_TIMEOUT => 2,
+                    ],
+                );
+                $connection->exec("SET SESSION sql_mode = 'STRICT_ALL_TABLES,NO_ENGINE_SUBSTITUTION'");
+                $this->pdo = $connection;
+                return;
+            } catch (\PDOException $error) {
+                $lastError = $error;
+                $mysqlCode = (int) ($error->errorInfo[1] ?? 0);
+                // Retry local ports only for unavailable servers, unknown database
+                // or mismatched credentials. Never retry application SQL errors.
+                if (!$local || !in_array($mysqlCode, [2002, 2003, 1045, 1049], true)) {
+                    throw $error;
+                }
+            }
+        }
+        throw $lastError ?? new RuntimeException("No accessible MySQL server found.");
     }
     public function all(string $sql, array $params = []): array
     {
