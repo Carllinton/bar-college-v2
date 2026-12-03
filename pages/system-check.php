@@ -181,7 +181,7 @@ foreach ($results as $item) {
     <link rel="stylesheet" href="../main.css">
 </head>
 <body>
-    <main class="page-shell" style="max-width:1000px;margin:40px auto;padding:20px">
+    <main class="page-shell">
         <section class="card card-pad">
             <span class="eyebrow">BAR COLLEGE · XAMPP DIAGNOSTICS</span>
             <h1>Local setup check</h1>
