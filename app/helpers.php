@@ -47,7 +47,9 @@ function app_url(string $path, array $params = []): string
 {
     $root = realpath(dirname(__DIR__));
     $scriptFile = realpath($_SERVER["SCRIPT_FILENAME"] ?? "");
-    $scriptName = str_replace("\\", "/", $_SERVER["SCRIPT_NAME"] ?? "");
+    // Apache may report URL-encoded directory names (e.g. Student%20Output).
+    // Decode once before matching the physical PHP file path.
+    $scriptName = rawurldecode(str_replace("\\", "/", $_SERVER["SCRIPT_NAME"] ?? ""));
     if (!$root || !$scriptFile || !str_starts_with($scriptFile, $root . DIRECTORY_SEPARATOR)) {
         throw new RuntimeException("Cannot resolve the application URL.");
     }
